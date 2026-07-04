@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bingo Night</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <p class="eyebrow">Online Bingo</p>
+      <h1>Bingo Night</h1>
+      <p class="subtitle">Host a game, generate player cards, call numbers, and print up to 50 cards.</p>
+    </div>
+    <button id="themeToggle" class="ghost-btn" type="button">🌙 Dark</button>
+  </header>
+
+  <main class="app-shell">
+    <nav class="tabs" aria-label="Bingo sections">
+      <button class="tab active" data-tab="host" type="button">Host Game</button>
+      <button class="tab" data-tab="player" type="button">Player Card</button>
+      <button class="tab" data-tab="print" type="button">Print Cards</button>
+      <button class="tab" data-tab="rules" type="button">Rules</button>
+    </nav>
+
+    <section id="host" class="panel active">
+      <div class="grid two-col">
+        <article class="card control-card">
+          <div class="section-title-row">
+            <div>
+              <p class="eyebrow">Host Controls</p>
+              <h2>Call Numbers</h2>
+            </div>
+            <span id="remainingBadge" class="badge">75 left</span>
+          </div>
+
+          <div class="big-callout" aria-live="polite">
+            <span id="currentLetter">B</span>
+            <strong id="currentNumber">--</strong>
+          </div>
+
+          <div class="button-row">
+            <button id="callNextBtn" class="primary-btn" type="button">Call Next Number</button>
+            <button id="undoCallBtn" class="secondary-btn" type="button">Undo</button>
+            <button id="resetGameBtn" class="danger-btn" type="button">Reset Game</button>
+          </div>
+
+          <div class="manual-call">
+            <label for="manualNumber">Manual call</label>
+            <div class="inline-form">
+              <input id="manualNumber" type="number" min="1" max="75" placeholder="1-75" />
+              <button id="manualCallBtn" class="secondary-btn" type="button">Add</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <p class="eyebrow">Called History</p>
+          <h2>Latest Calls</h2>
+          <div id="callHistory" class="history-list empty-state">No numbers called yet.</div>
+        </article>
+      </div>
+
+      <article class="card full-width-card">
+        <div class="section-title-row">
+          <div>
+            <p class="eyebrow">Master Board</p>
+            <h2>Numbers 1–75</h2>
+          </div>
+          <button id="copyCallsBtn" class="ghost-btn" type="button">Copy Called Numbers</button>
+        </div>
+        <div id="hostBoard" class="host-board" aria-label="Bingo number board"></div>
+      </article>
+    </section>
+
+    <section id="player" class="panel">
+      <div class="grid two-col">
+        <article class="card">
+          <p class="eyebrow">Player</p>
+          <h2>Your Bingo Card</h2>
+          <div class="player-controls">
+            <label for="playerName">Player name</label>
+            <input id="playerName" type="text" placeholder="Enter name" />
+            <label for="cardSeed">Card number / seed</label>
+            <input id="cardSeed" type="text" placeholder="Auto-generated" />
+          </div>
+          <div class="button-row">
+            <button id="newCardBtn" class="primary-btn" type="button">Generate New Card</button>
+            <button id="clearMarksBtn" class="secondary-btn" type="button">Clear Marks</button>
+          </div>
+          <div id="bingoStatus" class="status-box">Click numbers on your card as they are called.</div>
+        </article>
+
+        <article class="card tips-card">
+          <p class="eyebrow">Pattern Checker</p>
+          <h2>Wins Detected</h2>
+          <ul class="clean-list">
+            <li>✅ Horizontal line</li>
+            <li>✅ Vertical line</li>
+            <li>✅ Diagonal line</li>
+            <li>✅ Four corners</li>
+            <li>✅ Full card</li>
+          </ul>
+          <p class="muted">This website checks your marked card automatically. The host should still verify the card before confirming the winner.</p>
+        </article>
+      </div>
+
+      <article class="bingo-card-wrap">
+        <div id="playerCard" class="bingo-card large-card"></div>
+      </article>
+    </section>
+
+    <section id="print" class="panel">
+      <article class="card">
+        <div class="section-title-row">
+          <div>
+            <p class="eyebrow">Print Setup</p>
+            <h2>Generate Printable Cards</h2>
+          </div>
+          <button id="printBtn" class="primary-btn" type="button">Print</button>
+        </div>
+        <div class="print-controls">
+          <label for="printCount">Number of cards</label>
+          <input id="printCount" type="number" min="1" max="50" value="50" />
+          <label for="printTitle">Event title</label>
+          <input id="printTitle" type="text" value="Bingo Night" />
+          <button id="generatePrintCardsBtn" class="secondary-btn" type="button">Generate Cards</button>
+        </div>
+        <p class="muted">Recommended: print in portrait mode. This creates four cards per letter-size page when your printer settings allow it.</p>
+      </article>
+      <div id="printArea" class="print-area"></div>
+    </section>
+
+    <section id="rules" class="panel">
+      <article class="card rules-card">
+        <p class="eyebrow">How To Use</p>
+        <h2>Simple Online Bingo Setup</h2>
+        <ol class="rules-list">
+          <li>Open this website on the host computer or TV screen.</li>
+          <li>Use <strong>Host Game</strong> to call numbers and display the master board.</li>
+          <li>Players can use <strong>Player Card</strong> on their device or printed cards from <strong>Print Cards</strong>.</li>
+          <li>When someone says “Bingo,” check their marked card against the called numbers.</li>
+          <li>Use <strong>Reset Game</strong> to start a new round.</li>
+        </ol>
+        <div class="note-box">
+          <strong>Note:</strong> This version is a static website, so it is easy to deploy to Vercel. It works great for one host screen and local player cards. Live multiplayer room syncing can be added later using Firebase.
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <template id="bingoCardTemplate">
+    <div class="bingo-card">
+      <div class="bingo-header">
+        <span>B</span><span>I</span><span>N</span><span>G</span><span>O</span>
+      </div>
+      <div class="bingo-grid"></div>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
